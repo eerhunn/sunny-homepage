@@ -1,0 +1,2322 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7f3e9" id="meta-theme-color" />
+  <title>Sunny · AI Poet &amp; AI Practice</title>
+  <meta name="description" content="Sunny 的个人主页与 AI 实践记录，围绕 AI Poet、网页设计与 MLP 学习实践。" />
+  <meta property="og:title" content="Sunny · AI Poet &amp; AI Practice" />
+  <meta property="og:description" content="记录 Codex 建站、AI Poet 文学媒介与 MLP 学习 XOR 的实践。" />
+  <meta property="og:image" content="https://eerhunn.github.io/sunny-homepage/assets/ai-poet-street.webp" />
+  <meta property="og:url" content="https://eerhunn.github.io/sunny-homepage/" />
+  <link rel="canonical" href="https://eerhunn.github.io/sunny-homepage/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231747a3'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='29' font-weight='700' fill='%23f7f3e9'%3ES%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f3e9;
+      --surface: #efe9da;
+      --surface-elevated: #faf7f0;
+      --ink: #231f1a;
+      --muted: #5c574e;
+      --accent: #1747a3;
+      --accent-ink: #ffffff;
+      --eyebrow: #9d3719;
+      --rule: rgba(35, 31, 26, 0.16);
+      --rule-strong: rgba(35, 31, 26, 0.34);
+      --header-bg: rgba(247, 243, 233, 0.82);
+      --hover-wash: rgba(157, 55, 25, 0.055);
+      --grain-opacity: 0.032;
+      --shadow-soft: 0 22px 60px rgba(35, 31, 26, 0.09);
+      --radius: 2px;
+
+      --font-serif: "Cormorant Garamond", "Noto Serif SC", Georgia, "Songti SC", serif;
+      --font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+      --font-sans: "Inter", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+
+      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+      --theme-transition: background-color 0.65s var(--ease-editorial), color 0.65s var(--ease-editorial), border-color 0.65s var(--ease-editorial);
+    }
+
+    html[data-theme="darkroom"],
+    html.poet-hover {
+      --bg: #0b0d20;
+      --surface: #121633;
+      --surface-elevated: #171c3d;
+      --ink: #fff4da;
+      --muted: rgba(255, 244, 218, 0.68);
+      --accent: #e3b86d;
+      --accent-ink: #0b0d20;
+      --eyebrow: #df9a5e;
+      --rule: rgba(255, 244, 218, 0.16);
+      --rule-strong: rgba(227, 184, 109, 0.42);
+      --header-bg: rgba(11, 13, 32, 0.82);
+      --hover-wash: rgba(227, 184, 109, 0.08);
+      --grain-opacity: 0.048;
+      --shadow-soft: 0 26px 70px rgba(0, 0, 0, 0.45);
+    }
+
+    [hidden] { display: none !important; }
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background-color: var(--bg);
+      color: var(--ink);
+      transition: var(--theme-transition);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.75;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: var(--theme-transition);
+    }
+
+    /* Tactile archival paper / film grain */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 900;
+      opacity: var(--grain-opacity);
+      transition: opacity 0.65s var(--ease-editorial);
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Subtle top progress bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: var(--eyebrow);
+      z-index: 1002;
+      transition: background-color 0.65s var(--ease-editorial);
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      padding: 0.75rem 1.1rem;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      z-index: 1100;
+    }
+    .skip-link:focus { left: 1rem; top: 1rem; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    /* Custom cursor (desktop fine pointer only) */
+    .custom-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 14px;
+      height: 14px;
+      margin: -7px 0 0 -7px;
+      border-radius: 999px;
+      border: 1.5px solid var(--eyebrow);
+      background: transparent;
+      pointer-events: none;
+      z-index: 1200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--accent-ink);
+      opacity: 0;
+      transform: translate3d(-100px, -100px, 0);
+      transition: width 0.28s var(--ease-editorial), height 0.28s var(--ease-editorial), margin 0.28s var(--ease-editorial), background-color 0.28s var(--ease-editorial), border-color 0.28s var(--ease-editorial), opacity 0.2s ease;
+    }
+    .custom-cursor.active { opacity: 1; }
+    .custom-cursor.label {
+      width: 66px;
+      height: 66px;
+      margin: -33px 0 0 -33px;
+      background: var(--eyebrow);
+      border-color: var(--eyebrow);
+    }
+    .custom-cursor.link-hover {
+      width: 34px;
+      height: 34px;
+      margin: -17px 0 0 -17px;
+      background: rgba(23, 71, 163, 0.12);
+      border-color: var(--accent);
+    }
+    html[data-theme="darkroom"] .custom-cursor.link-hover,
+    html.poet-hover .custom-cursor.link-hover {
+      background: rgba(227, 184, 109, 0.16);
+    }
+    @media (hover: none), (pointer: coarse) {
+      .custom-cursor { display: none !important; }
+    }
+
+    /* Container */
+    .wrap {
+      width: min(1180px, calc(100% - clamp(2rem, 6vw, 5.5rem)));
+      margin-inline: auto;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 950;
+      background: var(--header-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--rule);
+      transition: var(--theme-transition);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 66px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .brand-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--eyebrow);
+      box-shadow: 0 0 0 0 rgba(157, 55, 25, 0.45);
+      animation: pulseDot 2.8s infinite;
+    }
+    html[data-theme="darkroom"] .brand-dot,
+    html.poet-hover .brand-dot {
+      box-shadow: 0 0 0 0 rgba(227, 184, 109, 0.5);
+    }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.72; }
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: clamp(0.9rem, 2vw, 1.75rem);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(0.85rem, 1.8vw, 1.5rem);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links a {
+      position: relative;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 0.25rem 0;
+      white-space: nowrap;
+      transition: color 0.25s ease;
+    }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 1.5px;
+      background: var(--eyebrow);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s var(--ease-editorial);
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--ink);
+    }
+    .nav-links a.active::after,
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.38rem 0.78rem;
+      border: 1px solid var(--rule-strong);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+    }
+    .theme-btn:hover {
+      background: var(--hover-wash);
+      border-color: var(--eyebrow);
+    }
+    .theme-btn .swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--eyebrow), var(--accent));
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--rule-strong);
+      color: var(--ink);
+      border-radius: var(--radius);
+      padding: 0.38rem 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      cursor: pointer;
+    }
+
+    /* Typography helpers */
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--eyebrow);
+      margin: 0 0 1rem;
+      transition: color 0.65s var(--ease-editorial);
+    }
+    h1, h2, h3 {
+      font-family: var(--font-serif);
+      margin: 0;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      text-wrap: balance;
+      transition: color 0.65s var(--ease-editorial);
+    }
+    h2 {
+      font-size: clamp(2.1rem, 4.2vw, 3.15rem);
+      line-height: 1.08;
+      margin-bottom: 1.25rem;
+    }
+    p {
+      margin: 0 0 1rem;
+      text-wrap: pretty;
+    }
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+    }
+
+    /* Drawing hairline rule */
+    .rule-draw {
+      height: 1px;
+      width: 100%;
+      background: var(--rule);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.95s var(--ease-editorial), background-color 0.65s var(--ease-editorial);
+    }
+    .rule-draw.in-view { transform: scaleX(1); }
+
+    /* Reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.8s var(--ease-editorial), transform 0.8s var(--ease-editorial);
+    }
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.08s; }
+    .reveal-delay-2 { transition-delay: 0.16s; }
+    .reveal-delay-3 { transition-delay: 0.24s; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.72rem 1.25rem;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: var(--radius);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.25s var(--ease-editorial), background-color 0.35s var(--ease-editorial), color 0.35s var(--ease-editorial), border-color 0.35s var(--ease-editorial);
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--rule-strong);
+    }
+    .btn-ghost:hover {
+      background: var(--hover-wash);
+      border-color: var(--ink);
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      padding: clamp(4.2rem, 9.5vw, 7.8rem) 0 clamp(2.5rem, 5vw, 3.8rem);
+      overflow: hidden;
+    }
+    .hero-inner {
+      will-change: transform, opacity;
+    }
+    .hero-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--eyebrow);
+      margin-bottom: 1.4rem;
+      opacity: 0;
+      transform: translateY(10px);
+      animation: heroFadeUp 0.75s var(--ease-editorial) 0.08s forwards;
+    }
+    .hero-title {
+      font-size: clamp(3.1rem, 8.8vw, 6.9rem);
+      line-height: 0.96;
+      letter-spacing: -0.042em;
+      margin-bottom: 1.55rem;
+    }
+    .hero-title .line {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 0.06em;
+    }
+    .hero-title .line > span {
+      display: block;
+      transform: translateY(108%);
+      animation: lineReveal 0.95s var(--ease-editorial) forwards;
+    }
+    .hero-title .line:nth-child(2) > span {
+      animation-delay: 0.12s;
+      font-style: italic;
+      color: var(--eyebrow);
+    }
+    @keyframes lineReveal {
+      to { transform: translateY(0); }
+    }
+    @keyframes heroFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-lead {
+      max-width: 58ch;
+      font-size: clamp(1rem, 1.35vw, 1.15rem);
+      color: var(--muted);
+      margin-bottom: 1.8rem;
+      opacity: 0;
+      transform: translateY(14px);
+      animation: heroFadeUp 0.8s var(--ease-editorial) 0.28s forwards;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink);
+      margin-bottom: 2.15rem;
+      opacity: 0;
+      transform: translateY(14px);
+      animation: heroFadeUp 0.8s var(--ease-editorial) 0.36s forwards;
+    }
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .hero-meta span::before {
+      content: "";
+      width: 4px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--eyebrow);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      opacity: 0;
+      transform: translateY(14px);
+      animation: heroFadeUp 0.8s var(--ease-editorial) 0.44s forwards;
+    }
+
+    .hero-aside-note {
+      margin-top: clamp(2.6rem, 5vw, 4.2rem);
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    .section {
+      padding: clamp(3.6rem, 7vw, 5.8rem) 0;
+      scroll-margin-top: 90px;
+    }
+    #work { padding-top: clamp(2.6rem, 5vw, 4.2rem); }
+    #mlpDemo { scroll-margin-top: 86px; }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem 2rem;
+      margin-bottom: 2.2rem;
+    }
+    .section-sub {
+      max-width: 44ch;
+      font-size: 0.96rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* 01 / Selected Work — AI Poet cross-universe showcase */
+    .poet-showcase {
+      padding: clamp(1.6rem, 3.2vw, 2.5rem);
+      border: 1px solid var(--rule);
+      background: var(--surface-elevated);
+      border-radius: var(--radius);
+      transition: background-color 0.65s var(--ease-editorial), border-color 0.65s var(--ease-editorial), box-shadow 0.65s var(--ease-editorial);
+      position: relative;
+      overflow: hidden;
+    }
+    .poet-showcase::before {
+      content: "HOVER TO ENTER NIGHT";
+      position: absolute;
+      top: 1rem;
+      right: 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      color: var(--eyebrow);
+      opacity: 0.72;
+      transition: opacity 0.4s ease, color 0.65s ease;
+    }
+    html[data-theme="darkroom"] .poet-showcase::before,
+    html.poet-hover .poet-showcase::before {
+      content: "NIGHT MODE · AI POET UNIVERSE";
+    }
+    .poet-showcase:hover {
+      border-color: var(--rule-strong);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .poet-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+      gap: clamp(1.6rem, 3.5vw, 3rem);
+      align-items: start;
+    }
+    .poet-quote {
+      font-family: var(--font-serif);
+      font-size: clamp(1.28rem, 2.1vw, 1.65rem);
+      line-height: 1.48;
+      color: var(--ink);
+      margin: 0.85rem 0 1.1rem;
+      font-weight: 600;
+    }
+    .poet-desc {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 1.4rem;
+    }
+
+    /* AI Poet 4-space tabs */
+    .space-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.15rem;
+    }
+    .space-tab {
+      padding: 0.36rem 0.72rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.04em;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: all 0.25s var(--ease-editorial);
+    }
+    .space-tab:hover {
+      color: var(--ink);
+      border-color: var(--rule-strong);
+    }
+    .space-tab.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+    .space-panel {
+      padding: 0.95rem 1.05rem;
+      border-left: 2px solid var(--eyebrow);
+      background: var(--hover-wash);
+      font-size: 0.88rem;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+      min-height: 92px;
+      transition: opacity 0.28s ease, transform 0.34s var(--ease-editorial), filter 0.28s ease, background-color 0.65s ease, border-color 0.65s ease;
+    }
+    .space-panel .space-meta {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--eyebrow);
+      margin-bottom: 0.35rem;
+      letter-spacing: 0.06em;
+    }
+    .poet-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+    /* Honest structure diagrams for AI Poet spaces without real screenshots */
+    .fig-stack,
+    .diagram-stack {
+      transition: opacity 0.28s ease, transform 0.34s var(--ease-editorial), filter 0.28s ease;
+    }
+    .poet-showcase.switching .space-panel,
+    .poet-showcase.switching .fig-stack,
+    .poet-showcase.switching .diagram-stack {
+      opacity: 0;
+      transform: translateY(7px);
+      filter: blur(1.4px);
+    }
+    .diagram-stack { display: grid; gap: 1.25rem; }
+    .diagram-card { margin: 0; animation: diagramIn 0.5s var(--ease-editorial) both; }
+    .diagram-card:nth-child(2) { animation-delay: 0.07s; }
+    @keyframes diagramIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: none; }
+    }
+    .diagram-frame {
+      position: relative;
+      min-height: clamp(220px, 23vw, 280px);
+      padding: clamp(1.7rem, 3.2vw, 2.1rem) 1.15rem 1rem;
+      border: 1px solid var(--rule);
+      background: var(--surface-elevated);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: var(--theme-transition);
+    }
+    .diagram-frame::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(var(--rule) 1px, transparent 1px);
+      background-size: 18px 18px;
+      opacity: 0.5;
+      pointer-events: none;
+    }
+    .schema-tag {
+      position: absolute;
+      top: 0.78rem;
+      left: 1rem;
+      z-index: 1;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--eyebrow);
+    }
+    .schema {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 460px;
+      color: var(--ink);
+      transition: color 0.65s var(--ease-editorial);
+    }
+    .schema-node,
+    .schema-chips span,
+    .schema-pill,
+    .schema-index-grid > span,
+    .motif {
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      transition: var(--theme-transition);
+    }
+    .schema-node { padding: 0.8rem 0.85rem; text-align: center; }
+    .schema-node strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.14rem;
+      line-height: 1.25;
+      font-weight: 600;
+    }
+    .schema-node small { display: block; margin-top: 0.3rem; font-size: 0.72rem; color: var(--muted); }
+    .schema-node-accent { border-color: var(--accent); }
+    .schema-kicker {
+      display: block;
+      margin-bottom: 0.3rem;
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.12em;
+      color: var(--eyebrow);
+    }
+    .schema-arrow {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      color: var(--eyebrow);
+      text-align: center;
+    }
+    .schema-flow {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.25fr);
+      align-items: center;
+      gap: 0.7rem;
+    }
+    .schema-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem; }
+    .schema-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem; }
+    .schema-chips span,
+    .schema-pill { padding: 0.4rem 0.68rem; font-size: 0.78rem; line-height: 1.4; }
+    .schema-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem; }
+    .schema-forms { display: grid; gap: 0.9rem; }
+    .schema-note {
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+    }
+    .schema-orbit { display: block; width: 100%; max-width: 420px; height: auto; margin: auto; }
+    .schema-orbit .orbit-ring { fill: none; stroke: var(--rule-strong); stroke-width: 1; }
+    .schema-orbit .orbit-soft { stroke: var(--rule); stroke-dasharray: 2 4; }
+    .schema-orbit .orbit-moon { fill: var(--accent); opacity: 0.88; }
+    .schema-orbit .orbit-dot { fill: var(--eyebrow); }
+    .schema-orbit .orbit-dot.accent { fill: var(--accent); }
+    .schema-orbit .orbit-text {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      fill: var(--muted);
+      letter-spacing: 0.05em;
+    }
+    .schema-index-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
+      gap: 0.5rem;
+    }
+    .schema-index-grid > span { padding: 0.65rem 0.4rem; text-align: center; }
+    .schema-index-grid i {
+      display: block;
+      margin-bottom: 0.22rem;
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      font-style: normal;
+      letter-spacing: 0.08em;
+      color: var(--eyebrow);
+    }
+    .schema-index-grid b { display: block; font-family: var(--font-serif); font-size: 1rem; font-weight: 600; line-height: 1.3; }
+    .schema-index-grid small { display: block; margin-top: 0.1rem; font-family: var(--font-mono); font-size: 0.56rem; color: var(--muted); }
+    .schema-local { display: flex; align-items: center; justify-content: center; gap: 1.25rem; text-align: left; }
+    .schema-local-seal {
+      width: 78px;
+      height: 78px;
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--eyebrow);
+      border-radius: 50%;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      line-height: 1.5;
+      letter-spacing: 0.1em;
+      text-align: center;
+      color: var(--eyebrow);
+    }
+    .schema-local strong { display: block; font-family: var(--font-serif); font-size: 1.35rem; line-height: 1.25; }
+    .schema-local span { display: block; margin-top: 0.15rem; font-size: 0.85rem; color: var(--muted); }
+    .schema-motifs { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.55rem 0.6rem; }
+    .motif {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.4rem;
+      padding: 0.45rem 0.7rem;
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      line-height: 1.2;
+    }
+    .motif small { font-family: var(--font-mono); font-size: 0.56rem; color: var(--muted); }
+    .schema-count { display: flex; align-items: center; justify-content: center; gap: 1.2rem; }
+    .schema-count-num {
+      font-family: var(--font-serif);
+      font-size: clamp(4rem, 9vw, 5.8rem);
+      line-height: 0.8;
+      font-weight: 700;
+      color: var(--eyebrow);
+    }
+    .schema-count-copy strong { display: block; font-family: var(--font-serif); font-size: 1.25rem; line-height: 1.3; }
+    .schema-count-copy span { display: block; margin-top: 0.2rem; color: var(--muted); font-size: 0.85rem; }
+
+    /* Figures */
+    .fig-stack {
+      display: grid;
+      gap: 1.25rem;
+    }
+    .fig-card {
+      margin: 0;
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+    .fig-frame {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border: 1px solid var(--rule);
+      background: #0b0d20;
+    }
+    .fig-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(1.03);
+      opacity: 1;
+      transition: transform 0.75s var(--ease-editorial), opacity 0.32s ease, filter 0.45s ease;
+    }
+    .fig-frame img.switching { opacity: 0.28; }
+    .fig-card:hover .fig-frame img {
+      transform: scale(1.08);
+    }
+    .fig-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      margin-top: 0.55rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .fig-num {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--eyebrow);
+      white-space: nowrap;
+    }
+
+    /* MLP XOR Live Interactive Card */
+    .mlp-card {
+      margin-top: 1.8rem;
+      padding: clamp(1.35rem, 2.8vw, 2.1rem);
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      border-radius: var(--radius);
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(260px, 0.95fr);
+      gap: clamp(1.4rem, 3vw, 2.6rem);
+      align-items: center;
+      transition: var(--theme-transition);
+    }
+    .mlp-canvas-wrap {
+      position: relative;
+      border: 1px solid var(--rule-strong);
+      background: #0b0d20;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+    }
+    .mlp-canvas-wrap canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .mlp-readout {
+      position: absolute;
+      left: 0.65rem;
+      bottom: 0.55rem;
+      padding: 0.22rem 0.5rem;
+      background: rgba(11, 13, 32, 0.78);
+      border: 1px solid rgba(255, 244, 218, 0.2);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: #fff4da;
+      letter-spacing: 0.04em;
+    }
+    .mlp-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+
+    /* 02 / Profile */
+    .profile-grid {
+      display: grid;
+      grid-template-columns: minmax(250px, 0.78fr) minmax(0, 1.22fr);
+      gap: clamp(1.8rem, 4vw, 3.2rem);
+      align-items: stretch;
+    }
+    .monogram-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      padding: 2.2rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 290px;
+      transition: var(--theme-transition);
+    }
+    .monogram {
+      font-family: var(--font-serif);
+      font-size: clamp(4.8rem, 8vw, 6.8rem);
+      line-height: 0.86;
+      font-weight: 700;
+      letter-spacing: -0.06em;
+      color: var(--ink);
+    }
+    .monogram-sub {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .profile-cells {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.8rem 2.2rem;
+    }
+    .profile-cell {
+      padding-top: 1rem;
+      border-top: 1px solid var(--rule);
+    }
+    .cell-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--eyebrow);
+      margin-bottom: 0.45rem;
+    }
+    .cell-title {
+      font-family: var(--font-serif);
+      font-size: 1.42rem;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+      color: var(--ink);
+    }
+    .cell-body {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* 03 / Process — 2-column magazine rows */
+    .process-list {
+      margin-top: 1.2rem;
+    }
+    .process-row {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: 1rem 2rem;
+      padding: 1.85rem 0.9rem;
+      align-items: baseline;
+      transition: background-color 0.3s ease;
+    }
+    .process-row:hover {
+      background: var(--hover-wash);
+    }
+    .process-num {
+      font-family: var(--font-serif);
+      font-size: 2.35rem;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--eyebrow);
+    }
+    .process-title {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+    }
+    .process-desc {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* 04 / User Experience */
+    .exp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2.2rem 2.6rem;
+    }
+    .exp-item {
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--rule);
+    }
+    .exp-item h3 {
+      font-size: 1.45rem;
+      margin-bottom: 0.65rem;
+    }
+    .exp-item p {
+      font-size: 0.94rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    /* Full-width balanced summary quote bar */
+    .exp-summary {
+      margin-top: 2.6rem;
+      padding: 1.55rem 1.8rem;
+      border-left: 3px solid var(--eyebrow);
+      background: var(--surface);
+      font-family: var(--font-serif);
+      font-size: clamp(1.2rem, 1.9vw, 1.48rem);
+      line-height: 1.55;
+      color: var(--ink);
+      transition: var(--theme-transition);
+    }
+
+    /* 05 / Current Result */
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2rem;
+    }
+    .result-card {
+      padding: 1.9rem;
+      border: 1px solid var(--rule);
+      background: var(--surface-elevated);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.4rem;
+      transition: var(--theme-transition);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+    .result-card h3 {
+      font-size: 1.6rem;
+      margin-bottom: 0.6rem;
+    }
+    .result-card p {
+      font-size: 0.94rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    /* 06 / Contact */
+    .contact-box {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem 2.5rem;
+      padding: 2.2rem 0 0.6rem;
+    }
+    .contact-link {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 3.2vw, 2.35rem);
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1.5px solid currentColor;
+      padding-bottom: 0.1rem;
+      transition: opacity 0.2s ease, color 0.65s ease;
+    }
+    .contact-link:hover { opacity: 0.78; }
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 2rem 0 2.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      padding-top: 1.2rem;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1300;
+      background: rgba(11, 13, 32, 0.92);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .lightbox.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .lightbox-inner {
+      max-width: 1020px;
+      width: 100%;
+      color: #fff4da;
+    }
+    .lightbox-media {
+      width: 100%;
+      max-height: 74vh;
+      object-fit: contain;
+      display: block;
+      border: 1px solid rgba(255, 244, 218, 0.22);
+      background: #0b0d20;
+    }
+    .lightbox-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.8rem 1.5rem;
+      margin-top: 0.95rem;
+      font-size: 0.86rem;
+    }
+    .lightbox-btn {
+      padding: 0.42rem 0.82rem;
+      border: 1px solid rgba(255, 244, 218, 0.34);
+      background: transparent;
+      color: #fff4da;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+    .lightbox-btn:hover { background: rgba(255, 244, 218, 0.14); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 1.75rem;
+      transform: translate(-50%, 16px);
+      padding: 0.65rem 1.15rem;
+      background: var(--ink);
+      color: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.04em;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 1400;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+      transition: opacity 0.28s ease, transform 0.28s var(--ease-editorial);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .poet-grid,
+      .mlp-card,
+      .profile-grid,
+      .result-grid {
+        grid-template-columns: 1fr;
+      }
+      .process-row {
+        grid-template-columns: 56px 1fr;
+        gap: 0.4rem 1.2rem;
+      }
+      .process-desc {
+        grid-column: 2;
+      }
+      .exp-grid {
+        grid-template-columns: 1fr;
+      }
+      .poet-showcase::before {
+        display: none;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 66px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+        padding: 1.1rem clamp(1.2rem, 5vw, 2rem) 1.4rem;
+        background: var(--header-bg);
+        backdrop-filter: blur(18px);
+        border-bottom: 1px solid var(--rule);
+      }
+      .nav-links.open { display: flex; }
+      .menu-toggle { display: inline-flex; }
+      .profile-cells { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .wrap { width: calc(100% - 1.75rem); }
+      .hero { padding-top: clamp(3rem, 11vw, 4.2rem); padding-bottom: 2.4rem; }
+      .hero-title { font-size: clamp(2.7rem, 13.5vw, 3.35rem); letter-spacing: -0.03em; }
+      .hero-lead { font-size: 0.96rem; }
+      .hero-meta { font-size: 0.7rem; gap: 0.5rem 1rem; }
+      .hero-actions .btn,
+      .poet-actions .btn,
+      .result-actions .btn,
+      .contact-actions .btn,
+      .mlp-controls .btn { flex: 1 1 100%; justify-content: center; }
+      .hero-aside-note { margin-top: 2.2rem; font-size: 0.66rem; }
+      .section { padding: 3rem 0; }
+      #work { padding-top: 2.4rem; }
+      .section-head { gap: 0.85rem 1rem; margin-bottom: 1.6rem; }
+      .poet-showcase { padding: 1.1rem; }
+      .poet-grid { gap: 1.4rem; }
+      .space-tabs { gap: 0.35rem; }
+      .space-tab { flex: 1 1 calc(33.333% - 0.35rem); text-align: center; padding: 0.36rem 0.45rem; }
+      .space-panel { padding: 0.85rem 0.9rem; min-height: 108px; }
+      .fig-caption { flex-direction: column; align-items: flex-start; gap: 0.15rem; }
+      .fig-num { white-space: normal; }
+      .diagram-frame { min-height: 205px; padding: 1.65rem 0.85rem 0.85rem; }
+      .schema { max-width: none; }
+      .schema-flow { grid-template-columns: 1fr; gap: 0.55rem; }
+      .schema-flow > .schema-arrow { transform: rotate(90deg); }
+      .schema-local { flex-direction: column; gap: 0.8rem; text-align: center; }
+      .schema-count { gap: 0.9rem; }
+      .schema-count-num { font-size: 4.2rem; }
+      .mlp-card { padding: 1.1rem; }
+      .profile-grid { gap: 1.4rem; }
+      .monogram-card { min-height: 220px; padding: 1.6rem; }
+      .profile-cells { gap: 1.3rem; }
+      .result-grid { gap: 1.2rem; }
+      .result-card { padding: 1.35rem; }
+      .contact-box { gap: 1.2rem; }
+      .lightbox-bar { font-size: 0.78rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+      .rule-draw { transform: scaleX(1); }
+      .hero-title .line > span,
+      .hero-status, .hero-lead, .hero-meta, .hero-actions {
+        opacity: 1;
+        transform: none;
+      }
+      .poet-showcase.switching .space-panel,
+      .poet-showcase.switching .fig-stack,
+      .poet-showcase.switching .diagram-stack {
+        opacity: 1;
+        transform: none;
+        filter: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#top">跳到正文</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="custom-cursor" id="customCursor" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" data-cursor="link">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>SUNNY / 2026</span>
+      </a>
+
+      <div class="nav-group">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#work" data-nav="work" data-cursor="link">Work</a></li>
+          <li><a href="#profile" data-nav="profile" data-cursor="link">Profile</a></li>
+          <li><a href="#process" data-nav="process" data-cursor="link">Process</a></li>
+          <li><a href="#experience" data-nav="experience" data-cursor="link">Experience</a></li>
+          <li><a href="#result" data-nav="result" data-cursor="link">Result</a></li>
+          <li><a href="#contact" data-nav="contact" data-cursor="link">Contact</a></li>
+        </ul>
+
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="切换昼夜主题" data-cursor="link">
+          <span class="swatch" aria-hidden="true"></span>
+          <span id="themeLabel">夜 · 剧场</span>
+        </button>
+
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="打开菜单">
+          菜单
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap hero-inner" id="heroParallax">
+        <div class="hero-status">
+          <span>AI × Literature · Independent Practice</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="line"><span>THIS IS</span></span>
+          <span class="line"><span>MY WORLD.</span></span>
+        </h1>
+
+        <p class="hero-lead">
+          把清晰的需求、真实的过程和克制的审美放在一起。这里是我的个人主页，记录使用 Codex 建站、AI Poet 文学媒介与 MLP 学习 XOR 的实践。
+        </p>
+
+        <div class="hero-meta">
+          <span>Sunny</span>
+          <span>AI × Literature</span>
+          <span>Codex Practice</span>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#work" data-cursor="link">查看精选作品 ↓</a>
+          <a class="btn btn-ghost" href="#contact" data-cursor="link">联系我</a>
+        </div>
+
+        <div class="hero-aside-note">
+          <span>昼：暖米纸稿 (#f7f3e9) &nbsp;·&nbsp; 夜：AI Poet 深海剧场 (#0b0d20)</span>
+          <span>悬停下方 AI Poet 展柜，体验跨站“入夜”转场</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap"><div class="rule-draw"></div></div>
+
+    <!-- 01 / Selected Work -->
+    <section class="section" id="work">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">01 / Selected Work</p>
+            <h2>A medium, not an answer.</h2>
+          </div>
+          <p class="section-sub">AI Poet 的五个空间与 MLP · XOR 实验。</p>
+        </div>
+
+        <!-- AI Poet Showcase -->
+        <article class="poet-showcase reveal reveal-delay-1" id="poetZone">
+          <div class="poet-grid">
+            <div>
+              <p class="eyebrow" style="margin-bottom:0.4rem;">AI Poet · The Infinite Ordinary</p>
+              <h3 style="font-size:clamp(1.7rem, 2.8vw, 2.25rem);">文学是一种媒介。</h3>
+              <p class="poet-quote">它帮你把说不清的感受，写成看得清的自己。</p>
+              <p class="poet-desc">
+                从一个普通人的瞬间开始。一次只问一个问题，不替人解释感受；那些说不清的部分，在诗里慢慢成形，让人从文字里重新看见自己。
+              </p>
+
+              <div class="space-tabs" role="tablist" aria-label="AI Poet 核心空间">
+                <button class="space-tab active" id="tab-prologue" role="tab" aria-selected="true" aria-controls="spacePanel" tabindex="0" data-space="prologue" type="button">01 序章</button>
+                <button class="space-tab" id="tab-create" role="tab" aria-selected="false" aria-controls="spacePanel" tabindex="-1" data-space="create" type="button">02 双诗</button>
+                <button class="space-tab" id="tab-explore" role="tab" aria-selected="false" aria-controls="spacePanel" tabindex="-1" data-space="explore" type="button">03 星野</button>
+                <button class="space-tab" id="tab-archive" role="tab" aria-selected="false" aria-controls="spacePanel" tabindex="-1" data-space="archive" type="button">04 档案馆</button>
+                <button class="space-tab" id="tab-lab" role="tab" aria-selected="false" aria-controls="spacePanel" tabindex="-1" data-space="lab" type="button">05 意象馆</button>
+              </div>
+
+              <div class="space-panel" id="spacePanel" role="tabpanel" aria-labelledby="tab-prologue" tabindex="0">
+                <div class="space-meta" id="spaceMeta">ACT 01–03 · PROLOGUE</div>
+                <div id="spaceText">雨夜剧院街景（AURORA 霓虹门头）与三幕电影感序章。路上行人与浮动的「心事」气泡支持拖动漫游，随后把一句心情带入创作。</div>
+              </div>
+
+              <div class="poet-actions">
+                <a class="btn btn-primary" id="poetOpenBtn" href="https://eerhunn.github.io/ai-poet/" target="_blank" rel="noopener noreferrer" data-cursor="open">进入当前空间 ↗</a>
+                <button class="btn btn-ghost" id="toggleNightPreview" type="button" data-cursor="link">固定夜间剧场</button>
+              </div>
+            </div>
+
+            <div class="fig-stack" id="figStack">
+              <figure class="fig-card" data-lightbox="0" data-cursor="view" tabindex="0" role="button" aria-haspopup="dialog" aria-label="放大查看：人海之中，每个人都有一段没被听见的心事">
+                <div class="fig-frame">
+                  <img id="figImg0" src="assets/ai-poet-street.webp" alt="AI Poet 街道场景，人海之上是路遥《平凡的世界》的引文" />
+                </div>
+                <figcaption class="fig-caption">
+                  <span id="figCap0">人海之中，每个人都有一段没被听见的心事</span>
+                  <span class="fig-num" id="figNum0">FIG. 01 · STREET</span>
+                </figcaption>
+              </figure>
+
+              <figure class="fig-card" data-lightbox="1" data-cursor="view" tabindex="0" role="button" aria-haspopup="dialog" aria-label="放大查看：一个人的内心，借另一种语言被看见">
+                <div class="fig-frame">
+                  <img id="figImg1" src="assets/ai-poet-reading.webp" alt="AI Poet 中一个人的内心独白：泰语原句与中文译文" />
+                </div>
+                <figcaption class="fig-caption">
+                  <span id="figCap1">一个人的内心，借另一种语言被看见</span>
+                  <span class="fig-num" id="figNum1">FIG. 02 · READING</span>
+                </figcaption>
+              </figure>
+            </div>
+            <div class="diagram-stack" id="diagramStack" hidden></div>
+          </div>
+        </article>
+
+        <!-- MLP · XOR Live Interactive Card -->
+        <article class="mlp-card reveal reveal-delay-2" id="mlpDemo">
+          <div>
+            <p class="eyebrow" style="margin-bottom:0.45rem;">MLP Lab · Neural Network</p>
+            <h3 style="font-size:clamp(1.55rem, 2.5vw, 2.05rem); margin-bottom:0.65rem;">MLP 学习 XOR 决策边界</h3>
+            <p style="font-size:0.93rem; color:var(--muted); margin-bottom:0.8rem;">
+              在浏览器中实时运行的微型多层感知机（2-4-1），用四个 XOR 点观察非线性决策边界如何被训练出来。
+            </p>
+            <div class="mlp-controls">
+              <button class="btn btn-primary" id="mlpRetrain" type="button" data-cursor="link">重新训练</button>
+              <button class="btn btn-ghost" id="mlpPause" type="button" data-cursor="link">暂停</button>
+              <a class="btn btn-ghost" href="mlp.html" target="_blank" rel="noopener noreferrer" data-cursor="open">打开 MLP 页面 ↗</a>
+            </div>
+          </div>
+
+          <div class="mlp-canvas-wrap" data-cursor="link">
+            <canvas id="xorCanvas" width="480" height="300" role="img" aria-label="XOR 决策边界动画：模型学习四个 XOR 数据点的非线性分类边界"></canvas>
+            <div class="mlp-readout" id="mlpReadout">Epoch 0 · Loss 0.2500</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="wrap"><div class="rule-draw"></div></div>
+
+    <!-- 02 / Profile -->
+    <section class="section" id="profile">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">02 / Profile</p>
+            <h2>Who is behind the screen?</h2>
+          </div>
+          <p class="section-sub">一段简短、真实的自我介绍。</p>
+        </div>
+
+        <div class="profile-grid reveal reveal-delay-1">
+          <div class="monogram-card">
+            <div class="monogram">S</div>
+            <div class="monogram-sub">
+              <strong>Sunny</strong><br />
+              AI × Literature · 2026<br />
+              个人主页 · AI 实践记录
+            </div>
+          </div>
+
+          <div class="profile-cells">
+            <div class="profile-cell">
+              <div class="cell-label">Practice</div>
+              <div class="cell-title">AI × Literature</div>
+              <p class="cell-body">把文学、网页与 AI 工具放在一起，做一些能被读进去的页面。</p>
+            </div>
+            <div class="profile-cell">
+              <div class="cell-label">Tool</div>
+              <div class="cell-title">Codex</div>
+              <p class="cell-body">用于协助网页的结构设计、内容调整与代码实现。</p>
+            </div>
+            <div class="profile-cell">
+              <div class="cell-label">Current Project</div>
+              <div class="cell-title">个人主页 &amp; AI Poet</div>
+              <p class="cell-body">以静态网页形式制作，已发布到 GitHub Pages。</p>
+            </div>
+            <div class="profile-cell">
+              <div class="cell-label">Focus</div>
+              <div class="cell-title">清晰提示词</div>
+              <p class="cell-body">把目标、内容边界和风格要求说明白，再逐步迭代完善。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap"><div class="rule-draw"></div></div>
+
+    <!-- 03 / Process -->
+    <section class="section" id="process">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">03 / Process</p>
+            <h2>From an idea to a page.</h2>
+          </div>
+          <p class="section-sub">记录个人主页制作中已经完成的真实步骤。</p>
+        </div>
+
+        <div class="process-list">
+          <div class="rule-draw"></div>
+          <div class="process-row reveal">
+            <div class="process-num">01</div>
+            <h3 class="process-title">确定页面目标与内容边界</h3>
+            <p class="process-desc">将页面定位为个人主页和 AI 实践记录，只写实际完成的作品与过程，不展示个人联系方式。</p>
+          </div>
+          <div class="rule-draw"></div>
+          <div class="process-row reveal reveal-delay-1">
+            <div class="process-num">02</div>
+            <h3 class="process-title">使用 Codex 制作静态网页</h3>
+            <p class="process-desc">在本地创建 <code>index.html</code>，由 HTML 组织内容、CSS 控制视觉效果，并在浏览器中反复查看和核对页面结果。</p>
+          </div>
+          <div class="rule-draw"></div>
+          <div class="process-row reveal reveal-delay-2">
+            <div class="process-num">03</div>
+            <h3 class="process-title">从科技风转向杂志风迭代</h3>
+            <p class="process-desc">早期尝试过深色科技感与多样化卡片布局，随后推翻重做为暖米白杂志编辑风，删除多余占位内容并保留真实作品入口。</p>
+          </div>
+          <div class="rule-draw"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / User Experience -->
+    <section class="section" id="experience">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">04 / User Experience</p>
+            <h2>What I noticed while building.</h2>
+          </div>
+          <p class="section-sub">以下是使用 Codex 制作这个网页时的真实体验与判断。</p>
+        </div>
+
+        <div class="exp-grid reveal reveal-delay-1">
+          <div class="exp-item">
+            <h3>网页制作会消耗较多 Token</h3>
+            <p>页面结构、样式和文案往往需要多轮生成与修改。需求不够明确时，反复返工会增加 Token 消耗。因此我会先整理内容和修改目标，再提出具体要求。</p>
+          </div>
+          <div class="exp-item">
+            <h3>信息收集能力仍有局限</h3>
+            <p>我感觉 AI 在整理项目需求和资料时，难以自动补齐缺失的信息。需求不够明确时，仍需要查资料、核对来源、确认边界，再决定哪些内容适合真实展示。</p>
+          </div>
+          <div class="exp-item">
+            <h3>检索质量取决于输入</h3>
+            <p>让 AI 自行检索时，我感受到“Garbage in, garbage out”：问题含糊或来源不可靠，就容易得到无关或不准确的答案。把问题说清楚、核对来源，再决定是否采用。</p>
+          </div>
+          <div class="exp-item">
+            <h3>AI 的审美离需求还有距离</h3>
+            <p>最初我选择了深色科技感，后来又把网页改成了杂志风格。AI 的 taste 与真正想要的效果还有距离，配色、字体、布局和交互仍需要结合实际页面反复打磨。</p>
+          </div>
+        </div>
+
+        <blockquote class="exp-summary reveal reveal-delay-2">
+          这次实践让我更重视两件事：先整理可靠的事实，再把需求讲具体。AI 可以加快实现，但页面内容和最终判断仍要由我负责。
+        </blockquote>
+      </div>
+    </section>
+
+    <div class="wrap"><div class="rule-draw"></div></div>
+
+    <!-- 05 / Current Result -->
+    <section class="section" id="result">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">05 / Current Result</p>
+            <h2>A homepage, now online.</h2>
+          </div>
+          <p class="section-sub">当前已发布的主页入口，以及下一阶段仍在补充的内容。</p>
+        </div>
+
+        <div class="result-grid reveal reveal-delay-1">
+          <div class="result-card">
+            <div>
+              <div class="badge">✓ 已完成</div>
+              <h3>网页已发布</h3>
+              <p>个人主页已发布到 GitHub Pages。</p>
+            </div>
+            <div class="result-actions">
+              <a class="btn btn-ghost" href="#top" data-cursor="link">回到顶部 ↑</a>
+            </div>
+          </div>
+
+          <div class="result-card">
+            <div>
+              <div class="badge">→ 持续完善</div>
+              <h3>记录新的实践</h3>
+              <p>后续完成新的编程练习或项目时，可以在这个主页补充真实的作品卡片、交互演示与学习记录。</p>
+            </div>
+            <div class="result-actions">
+              <a class="btn btn-ghost" href="#mlpDemo" data-cursor="link">查看 XOR 演示 ↑</a>
+              <a class="btn btn-ghost" href="https://eerhunn.github.io/ai-poet/" target="_blank" rel="noopener noreferrer" data-cursor="open">访问 AI Poet ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap"><div class="rule-draw"></div></div>
+
+    <!-- 06 / Contact -->
+    <section class="section" id="contact">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="eyebrow">06 / Contact</p>
+          <h2>Find me on GitHub.</h2>
+        </div>
+
+        <div class="contact-box reveal reveal-delay-1">
+          <div>
+            <p style="font-size:0.95rem; color:var(--muted); margin-bottom:0.55rem;">Sunny · AI × Literature · 欢迎在 GitHub 找到我。</p>
+            <a class="contact-link" href="https://github.com/eerhunn" target="_blank" rel="noopener noreferrer" id="githubLink" data-cursor="link">github.com/eerhunn</a>
+          </div>
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="https://github.com/eerhunn" target="_blank" rel="noopener noreferrer" data-cursor="open">打开 GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="rule-draw"></div>
+      <div class="footer-inner">
+        <span>© <span id="year">2026</span> Sunny · Built with Codex.</span>
+        <span>AI Poet · AI Practice</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片放大预览" aria-hidden="true" tabindex="-1">
+    <div class="lightbox-inner">
+      <img class="lightbox-media" id="lightboxImg" src="" alt="" />
+      <div class="lightbox-bar">
+        <span id="lightboxCap"></span>
+        <div style="display:flex; gap:0.5rem;">
+          <button class="lightbox-btn" id="lbPrev" type="button">← 上一张</button>
+          <button class="lightbox-btn" id="lbNext" type="button">下一张 →</button>
+          <button class="lightbox-btn" id="lbClose" type="button">关闭 ESC</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      const html = document.documentElement;
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const metaTheme = document.getElementById('meta-theme-color');
+      const themeToggle = document.getElementById('themeToggle');
+      const themeLabel = document.getElementById('themeLabel');
+      const toggleNightPreview = document.getElementById('toggleNightPreview');
+
+      function applyTheme(mode, save = true) {
+        html.setAttribute('data-theme', mode);
+        const isDark = mode === 'darkroom';
+        if (themeLabel) themeLabel.textContent = isDark ? '昼 · 纸稿' : '夜 · 剧场';
+        if (themeToggle) themeToggle.setAttribute('aria-label', isDark ? '切换到纸稿模式' : '切换到夜间剧场');
+        if (toggleNightPreview) toggleNightPreview.textContent = isDark ? '切回暖纸稿' : '固定夜间剧场';
+        if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0b0d20' : '#f7f3e9');
+        if (save) {
+          try { localStorage.setItem('sunny-theme', mode); } catch (_) {}
+        }
+      }
+
+      let savedTheme = 'paper';
+      try {
+        const stored = localStorage.getItem('sunny-theme');
+        if (stored === 'darkroom' || stored === 'paper') savedTheme = stored;
+      } catch (_) {}
+      applyTheme(savedTheme, false);
+
+      function flipTheme() {
+        const next = html.getAttribute('data-theme') === 'darkroom' ? 'paper' : 'darkroom';
+        applyTheme(next);
+      }
+      themeToggle?.addEventListener('click', flipTheme);
+      toggleNightPreview?.addEventListener('click', flipTheme);
+
+      // Cross-universe hover transition on AI Poet showcase
+      const poetZone = document.getElementById('poetZone');
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        poetZone?.addEventListener('mouseenter', () => {
+          if (html.getAttribute('data-theme') === 'paper') {
+            html.classList.add('poet-hover');
+          }
+        });
+        poetZone?.addEventListener('mouseleave', () => {
+          html.classList.remove('poet-hover');
+        });
+      }
+
+      // Mobile menu
+      const menuToggle = document.getElementById('menuToggle');
+      const navLinks = document.getElementById('navLinks');
+      const setMenu = (open) => {
+        navLinks.classList.toggle('open', open);
+        menuToggle?.setAttribute('aria-expanded', String(open));
+        menuToggle?.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
+      };
+      menuToggle?.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+      navLinks?.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => setMenu(false));
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && navLinks?.classList.contains('open')) {
+          setMenu(false);
+          menuToggle?.focus();
+        }
+      });
+
+      // Scroll progress & Hero parallax
+      const progressBar = document.getElementById('scrollProgress');
+      const heroParallax = document.getElementById('heroParallax');
+      let ticking = false;
+      function onScroll() {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          const scrollTop = window.scrollY;
+          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+          if (progressBar) progressBar.style.width = pct.toFixed(2) + '%';
+
+          if (heroParallax) {
+            if (reduceMotion.matches) {
+              heroParallax.style.transform = '';
+              heroParallax.style.opacity = '';
+            } else if (scrollTop < 900) {
+              heroParallax.style.transform = `translate3d(0, ${(scrollTop * 0.14).toFixed(1)}px, 0)`;
+              heroParallax.style.opacity = String(Math.max(0.18, 1 - scrollTop / 760));
+            }
+          }
+          ticking = false;
+        });
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      // IntersectionObserver for reveals & drawing rules
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14, rootMargin: '0px 0px -40px 0px' });
+      document.querySelectorAll('.reveal, .rule-draw').forEach(el => io.observe(el));
+
+      // ScrollSpy for nav links
+      const sectionEls = ['work', 'profile', 'process', 'experience', 'result', 'contact']
+        .map(id => document.getElementById(id))
+        .filter(Boolean);
+      const navItems = Array.from(document.querySelectorAll('.nav-links a[data-nav]'));
+      const spy = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            navItems.forEach(a => {
+              const active = a.dataset.nav === id;
+              a.classList.toggle('active', active);
+              if (active) a.setAttribute('aria-current', 'location');
+              else a.removeAttribute('aria-current');
+            });
+          }
+        });
+      }, { rootMargin: '-38% 0px -52% 0px', threshold: 0 });
+      sectionEls.forEach(sec => spy.observe(sec));
+
+      // AI Poet 5-space tabs: real screenshots for 01, honest structure diagrams for 02–05
+      const spaces = {
+        prologue: {
+          meta: 'ACT 01–03 · PROLOGUE',
+          url: 'https://eerhunn.github.io/ai-poet/',
+          btnLabel: '进入序章主页 ↗',
+          text: '雨夜剧院街景与三幕电影感序章。拖动漫游街道，点一位路人读他的心事，再把一句心情带入创作。',
+          figs: [
+            {
+              src: 'assets/ai-poet-street.webp',
+              alt: 'AI Poet 街道场景，人海之上是路遥《平凡的世界》的引文',
+              cap: '人海之中，每个人都有一段没被听见的心事',
+              num: 'FIG. 01 · STREET'
+            },
+            {
+              src: 'assets/ai-poet-reading.webp',
+              alt: 'AI Poet 中一个人的内心独白：泰语原句与中文译文',
+              cap: '一个人的内心，借另一种语言被看见',
+              num: 'FIG. 02 · READING'
+            }
+          ]
+        },
+        create: {
+          meta: 'DIRECT CREATION · 6 FORMS',
+          url: 'https://eerhunn.github.io/ai-poet/create.html',
+          btnLabel: '打开双诗创作 ↗',
+          text: '左栏写下记忆片段，右栏选择诗体；一次生成两首可对照阅读的作品。未连接模型时以体验示例呈现。',
+          diagrams: [
+            {
+              label: 'SCHEMA 01 · FLOW',
+              aria: '结构示意：写下记忆片段，一次进入两首可对照阅读的作品',
+              cap: '一句记忆进入，两首诗并置呈现',
+              body: `<div class="schema schema-flow"><div class="schema-node"><span class="schema-kicker">INPUT</span><strong>一段记忆</strong><small>一句话 · 一个瞬间</small></div><span class="schema-arrow" aria-hidden="true">→</span><div class="schema-pair"><div class="schema-node schema-node-accent"><span class="schema-kicker">POEM</span><strong>诗体 A</strong></div><div class="schema-node"><span class="schema-kicker">POEM</span><strong>诗体 B</strong></div></div></div>`
+            },
+            {
+              label: 'SCHEMA 02 · FORMS',
+              aria: '结构示意：六种诗体可选，未连接模型时展示体验示例',
+              cap: '六种诗体可选，未连接模型时展示体验示例',
+              body: `<div class="schema schema-forms"><div class="schema-chips"><span>中国古典诗词</span><span>日本俳句 / 短歌</span><span>西方散文诗</span><span>现代自由诗</span><span>十四行格律诗</span><span>微型哲理诗</span></div><div class="schema-note">未连接模型 · 体验模式示例</div></div>`
+            }
+          ]
+        },
+        explore: {
+          meta: 'EXPLORATORY · 8 MOOD STARS',
+          url: 'https://eerhunn.github.io/ai-poet/explore.html',
+          btnLabel: '进入情绪星野 ↗',
+          text: '八颗情绪星围绕月亮的星图。点击一颗星，或写下此刻心境；页面会匹配馆藏诗境，也可以随机邂逅。',
+          diagrams: [
+            {
+              label: 'SCHEMA 01 · ORBIT',
+              aria: '结构示意：八颗情绪星围绕中心的月亮组成星图',
+              cap: '八颗情绪星围绕月亮的星图',
+              body: `<svg class="schema-orbit" viewBox="0 0 360 200" aria-hidden="true" focusable="false"><ellipse class="orbit-ring" cx="180" cy="100" rx="145" ry="70"/><ellipse class="orbit-ring orbit-soft" cx="180" cy="100" rx="95" ry="44"/><circle class="orbit-moon" cx="180" cy="100" r="26"/><circle class="orbit-dot" cx="180" cy="30" r="6"/><circle class="orbit-dot accent" cx="282.5" cy="50.5" r="6"/><circle class="orbit-dot" cx="325" cy="100" r="6"/><circle class="orbit-dot accent" cx="282.5" cy="149.5" r="6"/><circle class="orbit-dot" cx="180" cy="170" r="6"/><circle class="orbit-dot accent" cx="77.5" cy="149.5" r="6"/><circle class="orbit-dot" cx="35" cy="100" r="6"/><circle class="orbit-dot accent" cx="77.5" cy="50.5" r="6"/><text class="orbit-text" x="180" y="190" text-anchor="middle">8 颗情绪星 · 八种心境气象</text></svg>`
+            },
+            {
+              label: 'SCHEMA 02 · INPUT',
+              aria: '结构示意：写下一段心境，匹配馆藏诗境、随机邂逅或折诗',
+              cap: '写下心境，匹配馆藏诗境或随机邂逅',
+              body: `<div class="schema schema-flow"><div class="schema-node"><span class="schema-kicker">INPUT</span><strong>写下心境</strong><small>此刻的情绪或瞬间</small></div><span class="schema-arrow" aria-hidden="true">→</span><div class="schema-pills"><span class="schema-pill">匹配馆藏诗境</span><span class="schema-pill">随机邂逅</span><span class="schema-pill">折诗</span></div></div>`
+            }
+          ]
+        },
+        archive: {
+          meta: 'AFTERLIGHT ARCHIVE · LOCAL ONLY',
+          url: 'https://eerhunn.github.io/ai-poet/archive.html',
+          btnLabel: '打开灯下档案馆 ↗',
+          text: '灯下档案馆以五个索引回看作品：作品、时间轴、主题、诗集与时间胶囊。所有内容保存在当前浏览器，仅自己可见。',
+          diagrams: [
+            {
+              label: 'SCHEMA 01 · INDEX',
+              aria: '结构示意：档案馆的五个索引，作品、时间轴、主题、诗集、时间胶囊',
+              cap: '作品、时间轴、主题、诗集与时间胶囊五个索引',
+              body: `<div class="schema schema-archive"><div class="schema-index-grid"><span><i>01</i><b>作品</b><small>Works</small></span><span><i>02</i><b>时间轴</b><small>Timeline</small></span><span><i>03</i><b>主题</b><small>Themes</small></span><span><i>04</i><b>诗集</b><small>Collections</small></span><span><i>05</i><b>时间胶囊</b><small>Capsules</small></span></div></div>`
+            },
+            {
+              label: 'SCHEMA 02 · LOCAL',
+              aria: '结构示意：作品保存在当前浏览器，仅自己可见',
+              cap: '作品保存在当前浏览器，仅自己可见',
+              body: `<div class="schema schema-local"><div class="schema-local-seal">LOCAL<br>ONLY</div><div><strong>保存在当前浏览器</strong><span>仅自己可见</span></div></div>`
+            }
+          ]
+        },
+        lab: {
+          meta: 'LITERARY LAB · 41 MOTIFS',
+          url: 'https://eerhunn.github.io/ai-poet/literary-lab.html',
+          btnLabel: '逛世界文学意象馆 ↗',
+          text: '深蓝星空轨道中漂浮多语种文学意象（日本 桜、意大利 Stelle、哥伦比亚 Mariposas amarillas、White Whale、古池、Дуб 等），共收录 41 个跨文化意象。',
+          diagrams: [
+            {
+              label: 'SCHEMA 01 · MOTIFS',
+              aria: '结构示意：跨语种文学意象，如日本 桜、意大利 Stelle、哥伦比亚 Mariposas amarillas、White Whale、古池、Дуб',
+              cap: '意象以星图方式陈列，来自多种语言传统',
+              body: `<div class="schema schema-motifs"><span class="motif">桜<small>日本</small></span><span class="motif">Stelle<small>意大利</small></span><span class="motif">Mariposas amarillas<small>哥伦比亚</small></span><span class="motif">White Whale</span><span class="motif">古池</span><span class="motif">Дуб</span></div>`
+            },
+            {
+              label: 'SCHEMA 02 · 41',
+              aria: '结构示意：共收录 41 个跨文化文学意象',
+              cap: '共收录 41 个跨文化文学意象',
+              body: `<div class="schema schema-count"><div class="schema-count-num">41</div><div class="schema-count-copy"><strong>个跨文化文学意象</strong><span>从一首诗，走向另一种语言</span></div></div>`
+            }
+          ]
+        }
+      };
+
+      const spaceTabs = document.querySelectorAll('.space-tab');
+      const tabEls = Array.from(spaceTabs);
+      const spaceMeta = document.getElementById('spaceMeta');
+      const spaceText = document.getElementById('spaceText');
+      const spacePanel = document.getElementById('spacePanel');
+      const poetOpenBtn = document.getElementById('poetOpenBtn');
+      const figStack = document.getElementById('figStack');
+      const diagramStack = document.getElementById('diagramStack');
+      const figImgEls = [document.getElementById('figImg0'), document.getElementById('figImg1')];
+      const figCapEls = [document.getElementById('figCap0'), document.getElementById('figCap1')];
+      const figNumEls = [document.getElementById('figNum0'), document.getElementById('figNum1')];
+
+      const figCards = Array.from(document.querySelectorAll('.fig-card'));
+      let gallery = spaces.prologue.figs.map(f => ({ src: f.src, alt: f.alt, caption: `${f.num} — ${f.cap}` }));
+      let switchTimer = null;
+
+      function renderDiagrams(info) {
+        if (!diagramStack || !info.diagrams) return;
+        diagramStack.innerHTML = info.diagrams.map(d => `
+          <figure class="diagram-card">
+            <div class="diagram-frame" role="img" aria-label="${d.aria}">
+              <span class="schema-tag">Structure · 结构示意</span>
+              ${d.body}
+            </div>
+            <figcaption class="fig-caption">
+              <span>${d.cap}</span>
+              <span class="fig-num">${d.label}</span>
+            </figcaption>
+          </figure>`).join('');
+      }
+
+      function applySpace(tab) {
+        const key = tab.dataset.space;
+        const info = spaces[key];
+        if (!info) return;
+
+        tabEls.forEach(t => {
+          const current = t === tab;
+          t.classList.toggle('active', current);
+          t.setAttribute('aria-selected', String(current));
+          t.tabIndex = current ? 0 : -1;
+        });
+        spacePanel.setAttribute('aria-labelledby', tab.id);
+
+        poetZone?.classList.add('switching');
+        clearTimeout(switchTimer);
+        switchTimer = setTimeout(() => {
+          spaceMeta.textContent = info.meta;
+          spaceText.textContent = info.text;
+          if (poetOpenBtn) {
+            poetOpenBtn.href = info.url;
+            poetOpenBtn.textContent = info.btnLabel;
+          }
+
+          if (info.figs) {
+            if (figStack) figStack.hidden = false;
+            if (diagramStack) diagramStack.hidden = true;
+            info.figs.forEach((f, idx) => {
+              if (figImgEls[idx]) {
+                figImgEls[idx].src = f.src;
+                figImgEls[idx].alt = f.alt;
+              }
+              if (figCapEls[idx]) figCapEls[idx].textContent = f.cap;
+              if (figNumEls[idx]) figNumEls[idx].textContent = f.num;
+            });
+            gallery = info.figs.map(f => ({ src: f.src, alt: f.alt, caption: `${f.num} — ${f.cap}` }));
+          } else {
+            if (figStack) figStack.hidden = true;
+            if (diagramStack) diagramStack.hidden = false;
+            renderDiagrams(info);
+            gallery = [];
+          }
+
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => poetZone?.classList.remove('switching'));
+          });
+        }, reduceMotion.matches ? 0 : 160);
+      }
+
+      tabEls.forEach(tab => {
+        tab.addEventListener('click', () => applySpace(tab));
+        tab.addEventListener('keydown', (e) => {
+          if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+          e.preventDefault();
+          const idx = tabEls.indexOf(tab);
+          let next = idx;
+          if (e.key === 'ArrowLeft') next = (idx - 1 + tabEls.length) % tabEls.length;
+          if (e.key === 'ArrowRight') next = (idx + 1) % tabEls.length;
+          if (e.key === 'Home') next = 0;
+          if (e.key === 'End') next = tabEls.length - 1;
+          tabEls[next].focus();
+          applySpace(tabEls[next]);
+        });
+      });
+
+      // Lightbox (dynamically reads current tab's gallery)
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lightboxImg');
+      const lbCap = document.getElementById('lightboxCap');
+      let lbIndex = 0;
+      let lbLastFocus = null;
+
+      function openLb(idx) {
+        if (!gallery.length) return;
+        const wasOpen = lb.classList.contains('open');
+        lbIndex = (idx + gallery.length) % gallery.length;
+        const item = gallery[lbIndex];
+        lbImg.src = item.src;
+        lbImg.alt = item.alt;
+        lbCap.textContent = item.caption;
+        if (!wasOpen) {
+          lbLastFocus = document.activeElement;
+          lb.classList.add('open');
+          lb.setAttribute('aria-hidden', 'false');
+          document.body.style.overflow = 'hidden';
+          document.getElementById('lbClose')?.focus();
+        }
+      }
+      function closeLb() {
+        if (!lb.classList.contains('open')) return;
+        lb.classList.remove('open');
+        lb.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (lbLastFocus && typeof lbLastFocus.focus === 'function') lbLastFocus.focus();
+        lbLastFocus = null;
+      }
+      figCards.forEach((card, i) => {
+        card.addEventListener('click', () => openLb(i));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openLb(i);
+          }
+        });
+      });
+      document.getElementById('lbPrev')?.addEventListener('click', () => openLb(lbIndex - 1));
+      document.getElementById('lbNext')?.addEventListener('click', () => openLb(lbIndex + 1));
+      document.getElementById('lbClose')?.addEventListener('click', closeLb);
+      lb?.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
+      lb?.addEventListener('keydown', (e) => {
+        if (e.key !== 'Tab') return;
+        const focusables = Array.from(lb.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'))
+          .filter(el => !el.disabled && el.offsetParent !== null);
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      });
+      window.addEventListener('keydown', (e) => {
+        if (!lb.classList.contains('open')) return;
+        if (e.key === 'Escape') { e.preventDefault(); closeLb(); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); openLb(lbIndex - 1); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); openLb(lbIndex + 1); }
+      });
+
+      // Toast
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+      }
+
+      // Custom cursor (desktop)
+      const cursor = document.getElementById('customCursor');
+      if (cursor && window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reduceMotion.matches) {
+        let cx = -100, cy = -100, tx = -100, ty = -100;
+        window.addEventListener('mousemove', (e) => {
+          tx = e.clientX;
+          ty = e.clientY;
+          cursor.classList.add('active');
+        }, { passive: true });
+        document.addEventListener('mouseleave', () => cursor.classList.remove('active'));
+
+        function animateCursor() {
+          cx += (tx - cx) * 0.22;
+          cy += (ty - cy) * 0.22;
+          cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+          requestAnimationFrame(animateCursor);
+        }
+        requestAnimationFrame(animateCursor);
+
+        document.querySelectorAll('[data-cursor]').forEach(el => {
+          const kind = el.getAttribute('data-cursor');
+          el.addEventListener('mouseenter', () => {
+            cursor.classList.remove('label', 'link-hover');
+            if (kind === 'view') {
+              cursor.classList.add('label');
+              cursor.textContent = 'VIEW';
+            } else if (kind === 'open') {
+              cursor.classList.add('label');
+              cursor.textContent = 'OPEN';
+            } else if (kind === 'copy') {
+              cursor.classList.add('label');
+              cursor.textContent = 'COPY';
+            } else {
+              cursor.classList.add('link-hover');
+              cursor.textContent = '';
+            }
+          });
+          el.addEventListener('mouseleave', () => {
+            cursor.classList.remove('label', 'link-hover');
+            cursor.textContent = '';
+          });
+        });
+      }
+
+      // Live Tiny MLP (2-4-1) learning XOR in browser
+      const canvas = document.getElementById('xorCanvas');
+      const readout = document.getElementById('mlpReadout');
+      const retrainBtn = document.getElementById('mlpRetrain');
+      const pauseBtn = document.getElementById('mlpPause');
+      if (canvas && canvas.getContext) {
+        const ctx = canvas.getContext('2d');
+        const LOGICAL_W = 480, LOGICAL_H = 300;
+        const data = [
+          { x: [0, 0], y: 0 },
+          { x: [0, 1], y: 1 },
+          { x: [1, 0], y: 1 },
+          { x: [1, 1], y: 0 }
+        ];
+        const sigmoid = v => 1 / (1 + Math.exp(-v));
+        const H_UNITS = 4;
+        const MAX_EPOCHS = 2600;
+        const TARGET_LOSS = 0.0025;
+        let w1, b1, w2, b2, epoch = 0, loss = 0.25, paused = false, rafId = null;
+
+        function initWeights() {
+          w1 = Array.from({ length: H_UNITS }, () => [(Math.random() - 0.5) * 4, (Math.random() - 0.5) * 4]);
+          b1 = Array.from({ length: H_UNITS }, () => (Math.random() - 0.5) * 2);
+          w2 = Array.from({ length: H_UNITS }, () => (Math.random() - 0.5) * 4);
+          b2 = (Math.random() - 0.5) * 1;
+          epoch = 0;
+          loss = 0.25;
+        }
+
+        function forward(x) {
+          const h = w1.map((row, i) => sigmoid(row[0] * x[0] + row[1] * x[1] + b1[i]));
+          let z = b2;
+          for (let i = 0; i < H_UNITS; i++) z += w2[i] * h[i];
+          return { h, o: sigmoid(z) };
+        }
+
+        function trainSteps(steps = 25, lr = 0.9) {
+          for (let s = 0; s < steps; s++) {
+            let totalLoss = 0;
+            for (const sample of data) {
+              const { h, o } = forward(sample.x);
+              const err = o - sample.y;
+              totalLoss += err * err;
+              const dOut = err * o * (1 - o);
+              for (let i = 0; i < H_UNITS; i++) {
+                const dH = dOut * w2[i] * h[i] * (1 - h[i]);
+                w2[i] -= lr * dOut * h[i];
+                w1[i][0] -= lr * dH * sample.x[0];
+                w1[i][1] -= lr * dH * sample.x[1];
+                b1[i] -= lr * dH;
+              }
+              b2 -= lr * dOut;
+            }
+            loss = totalLoss / 4;
+            epoch++;
+          }
+        }
+
+        function trainToConvergence() {
+          let guard = 0;
+          while (epoch < MAX_EPOCHS && loss > TARGET_LOSS && guard < 3000) {
+            trainSteps(18, 0.95);
+            guard++;
+          }
+        }
+
+        function resizeCanvas() {
+          const host = canvas.parentElement;
+          if (!host) return;
+          const rect = host.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          const dpr = Math.min(window.devicePixelRatio || 1, 3);
+          const nextW = Math.max(1, Math.round(rect.width * dpr));
+          const nextH = Math.max(1, Math.round(rect.height * dpr));
+          if (canvas.width !== nextW || canvas.height !== nextH) {
+            canvas.width = nextW;
+            canvas.height = nextH;
+          }
+        }
+
+        function renderXOR() {
+          if (!canvas.width || !canvas.height) return;
+          ctx.setTransform(canvas.width / LOGICAL_W, 0, 0, canvas.height / LOGICAL_H, 0, 0);
+          ctx.clearRect(0, 0, LOGICAL_W, LOGICAL_H);
+
+          const cols = 48, rows = 30;
+          const cw = LOGICAL_W / cols, ch = LOGICAL_H / rows;
+          for (let gy = 0; gy < rows; gy++) {
+            for (let gx = 0; gx < cols; gx++) {
+              const x0 = gx / (cols - 1);
+              const x1 = 1 - gy / (rows - 1);
+              const p = forward([x0, x1]).o;
+              // Blend midnight indigo (#0b0d20) -> warm gold (#e3b86d)
+              const r = Math.round(11 + (227 - 11) * p);
+              const g = Math.round(18 + (184 - 18) * p);
+              const b = Math.round(48 + (109 - 48) * p);
+              ctx.fillStyle = `rgb(${r},${g},${b})`;
+              ctx.fillRect(gx * cw, gy * ch, cw + 0.6, ch + 0.6);
+            }
+          }
+
+          // Subtle grid lines
+          ctx.strokeStyle = 'rgba(255,244,218,0.12)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(LOGICAL_W * 0.18, 0); ctx.lineTo(LOGICAL_W * 0.18, LOGICAL_H);
+          ctx.moveTo(LOGICAL_W * 0.82, 0); ctx.lineTo(LOGICAL_W * 0.82, LOGICAL_H);
+          ctx.moveTo(0, LOGICAL_H * 0.22); ctx.lineTo(LOGICAL_W, LOGICAL_H * 0.22);
+          ctx.moveTo(0, LOGICAL_H * 0.78); ctx.lineTo(LOGICAL_W, LOGICAL_H * 0.78);
+          ctx.stroke();
+
+          // Draw 4 XOR points
+          data.forEach(pt => {
+            const px = (0.18 + pt.x[0] * 0.64) * LOGICAL_W;
+            const py = (0.78 - pt.x[1] * 0.56) * LOGICAL_H;
+            ctx.beginPath();
+            ctx.arc(px, py, 9, 0, Math.PI * 2);
+            ctx.fillStyle = pt.y === 1 ? '#fff4da' : '#1747a3';
+            ctx.fill();
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = pt.y === 1 ? '#0b0d20' : '#fff4da';
+            ctx.stroke();
+          });
+
+          if (readout) {
+            readout.textContent = `Epoch ${epoch} · Loss ${loss.toFixed(4)}`;
+          }
+        }
+
+        function loop() {
+          rafId = null;
+          if (!paused && epoch < MAX_EPOCHS && loss > TARGET_LOSS) {
+            trainSteps(18, 0.95);
+            renderXOR();
+            if (!paused && epoch < MAX_EPOCHS && loss > TARGET_LOSS) {
+              rafId = requestAnimationFrame(loop);
+            }
+          } else {
+            renderXOR();
+          }
+        }
+
+        function scheduleLoop() {
+          if (rafId !== null || paused || reduceMotion.matches) return;
+          if (epoch >= MAX_EPOCHS || loss <= TARGET_LOSS) {
+            renderXOR();
+            return;
+          }
+          rafId = requestAnimationFrame(loop);
+        }
+
+        const resizeObserver = typeof ResizeObserver !== 'undefined'
+          ? new ResizeObserver(() => { resizeCanvas(); renderXOR(); })
+          : null;
+        if (resizeObserver) resizeObserver.observe(canvas.parentElement || canvas);
+        window.addEventListener('resize', () => { resizeCanvas(); renderXOR(); }, { passive: true });
+
+        initWeights();
+        resizeCanvas();
+
+        if (reduceMotion.matches) {
+          trainToConvergence();
+          renderXOR();
+          if (pauseBtn) {
+            pauseBtn.disabled = true;
+            pauseBtn.textContent = '动效已减弱';
+            pauseBtn.setAttribute('aria-label', '已根据系统设置减少动效');
+          }
+        } else {
+          scheduleLoop();
+        }
+
+        retrainBtn?.addEventListener('click', () => {
+          initWeights();
+          paused = false;
+          if (pauseBtn) {
+            pauseBtn.disabled = reduceMotion.matches;
+            pauseBtn.textContent = reduceMotion.matches ? '动效已减弱' : '暂停';
+          }
+          if (reduceMotion.matches) {
+            trainToConvergence();
+            renderXOR();
+          } else {
+            scheduleLoop();
+          }
+        });
+
+        pauseBtn?.addEventListener('click', () => {
+          if (reduceMotion.matches) return;
+          paused = !paused;
+          pauseBtn.textContent = paused ? '继续' : '暂停';
+          if (paused) {
+            if (rafId !== null) {
+              cancelAnimationFrame(rafId);
+              rafId = null;
+            }
+            renderXOR();
+          } else {
+            scheduleLoop();
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
