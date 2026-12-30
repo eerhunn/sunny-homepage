@@ -1,0 +1,38 @@
+@media(max-width:760px){
+:root{--head:70px;--edge:6vw}
+header{display:flex;justify-content:space-between}
+.wordmark{gap:7px;font-size:29px}.wordmark img{width:29px}
+nav{font-size:14px;gap:3vw;letter-spacing:0}
+.tools a,#mode:before{display:none}
+#mode svg{font-size:20px}
+.spread,.notes-grid,.signoff,.plates{grid-template-columns:1fr;gap:36px}
+.works .spread,.notes-grid,.signoff{padding:48px 0 0}
+.folio{font-size:16px;gap:10px}
+.folio i{font-size:20px}.folio span:last-child{font-size:14px}
+.question h2{margin:22px 0 18px}.open{margin-top:18px}
+.question p:not(.byline),.plate-caption p,.signoff p{max-width:28em}
+.byline{font-size:16px}.controls{gap:10px;font-size:13px;margin-top:10px}
+#count{font-size:12px}
+.poet{padding-top:66px}
+.poet:before{background-size:cover,auto 44%;background-position:center,center top}
+.poem{padding:8px 0 0}.seed{margin-bottom:20px;line-height:1.7}
+.verses button{gap:10px;font-size:clamp(17px,5.3vw,25px)}
+.verses i{font-size:16px}
+.plates{margin-top:40px;padding-top:42px;gap:24px}
+.tabs{gap:20px;margin:12px 0}
+.plate-caption small{margin-top:8px}
+.thought p{font-size:clamp(14px,4.2vw,22px)}
+.thought h2{font-size:clamp(28px,8.6vw,58px)}
+.scrawl{margin:28px 0}
+footer{margin-top:64px;font-size:13px}
+}
+@media(max-width:380px){
+:root{--edge:5vw}
+nav{font-size:13px;gap:8px}.wordmark{font-size:22px}.wordmark img{width:24px}
+#scribble{font-size:.212em}.intro{top:14%}
+
+}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*,*:before,*:after{animation:none!important;transition:none!important}
+}
