@@ -27,17 +27,7 @@ $('#mode').onclick=()=>{
  $('#mode').setAttribute('aria-pressed',dark);
  $('#mode').title=dark?'回到白日':'切换夜间阅读';
 };
-const leaf=$('.leaf');
-leaf.onclick=()=>{
- const back=leaf.getAttribute('aria-pressed')!=='true';
- leaf.setAttribute('aria-pressed',back);
- leaf.setAttribute('aria-label',back?'翻回封面':'翻到背面，读一则随笔');
- if(back)leaf.setAttribute('aria-describedby','reading-note');else leaf.removeAttribute('aria-describedby');
- $('.reverse').setAttribute('aria-hidden',!back);
- $('.obverse').setAttribute('aria-hidden',back);
- $('#turn').textContent=back?'翻回正面':'翻到背面';
-};
-const words=['双诗节选　/　选一句，读我的旁注','我读到的是人散了，雨还没有走。一个「余」字，给等待留了位置。','我喜欢「爬行」的慢。雨滴走过一块玻璃，时间忽然有了长度。'];
+const words=['两首初稿里，你想留下哪一句？','我读到的是人散了，雨还没有走。一个「余」字，给等待留了位置。','我喜欢「爬行」的慢。雨滴走过一块玻璃，时间忽然有了长度。'];
 const verses=all('.verses button');
 verses.forEach((btn,i)=>btn.onclick=()=>{
  const selected=btn.getAttribute('aria-pressed')!=='true';
@@ -131,9 +121,39 @@ line.onkeydown=e=>{
  cy=clamp(cy+(e.key==='ArrowDown'?.035:e.key==='ArrowUp'?-.035:0),.05,.95);
  theta+=e.key==='a'?-.08:e.key==='d'?.08:0;paint();
 };
-task.onclick=()=>{if(mode==='done')location.hash='poet'};
-task.onkeydown=e=>{if(e.key==='Enter')task.click()};
-function clearNext(){task.removeAttribute('role');task.removeAttribute('tabindex');task.style.cursor=''}
+const explain=$('#explain'),pin=$('#prediction'),message=$('#explain span');
+let probeX=.5,probeY=.5;
+function predict(x,y){
+ if(mode!=='done')return;
+ const sample=points.find(([a,b])=>Math.hypot((a-x)*graph.clientWidth,(b-y)*graph.clientHeight)<=Math.min(12,graph.clientHeight*.026));
+ if(sample)[x,y]=sample;
+ probeX=Math.round((clamp(x,.02,.98)-.22)/.56*100)/100;
+ probeY=Math.round((clamp(y,.03,.97)-.2)/.6*100)/100;
+ const prob=forward(curve[step].p,probeX,probeY).probability;
+ pin.className='on';
+ pin.style.left=(22+probeX*56)+'%';pin.style.top=(20+probeY*60)+'%';
+ message.textContent='输入 ('+probeX.toFixed(2)+'，'+probeY.toFixed(2)+')，模型给出 1 的概率为 '+(prob*100).toFixed(1)+'%。'+
+  (samples.some(([a,b])=>a===probeX&&b===probeY)?'这是参与训练的样本。':'这个位置没有训练标签，颜色来自模型的推断。');
+}
+field.onclick=e=>predict(...position(e));
+field.onkeydown=e=>{
+ const direction=({ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],Enter:[0,0]})[e.key];
+ if(!direction||mode!=='done')return;
+ e.preventDefault();
+ predict(.22+.56*(probeX+.05*direction[0]),.2+.6*(probeY+.05*direction[1]));
+};
+function clearNext(){
+ field.removeAttribute('tabindex');field.classList.remove('listen');
+ field.setAttribute('aria-label','异或分类图，两个同色点分别位于对角线上');
+ explain.hidden=true;pin.className='';
+}
+function finish(){
+ mode='done';run.textContent='再训练一次';task.textContent='点四个点之间，看模型怎么判断';
+ field.tabIndex=0;field.classList.add('listen');field.setAttribute('aria-label','用方向键查看训练区域内各点的预测，回车查看当前位置');
+ probeX=probeY=.5;
+ explain.hidden=false;
+ message.textContent='训练只给了四个答案。中间的颜色，又是谁规定的？';
+}
 function play(){
  clearNext();
  mode='play';line.hidden=true;reset.hidden=false;run.textContent='暂停';task.textContent='观察分类边界如何弯曲';
@@ -142,7 +162,7 @@ function play(){
  const next=reduce.matches?300:clamp(Math.floor((now-start)/23),step,300);
  if(next!==step){step=next;paint()}
  if(step<300)frame=requestAnimationFrame(draw);
- else{mode='done';run.textContent='再训练一次';task.textContent='四个点都分对了。再读一句诗 ↓';task.setAttribute('role','link');task.tabIndex=0;task.style.cursor='pointer'}
+ else finish()
  }
  draw(performance.now())
 }
@@ -157,4 +177,5 @@ reset.onclick=()=>{
 };
 paint();
 })();
+
 

@@ -4,15 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#e9e7dd">
-<meta name="description" content="Sunny 的个人主页。文学、设计与人工智能，课程作品 AI Poet 和 MLP Lab，以及与 AI 共创的手记。">
-<title>Sunny · 作品与手记</title>
+<meta name="description" content="Sunny 的人工智能课学习手记。从 MLP Lab 的异或分类实验到 AI Poet 的人机共创，我想知道机器怎样学习，人又怎样判断。">
+<title>Sunny · 人工智能课学习手记</title>
 <link rel="icon" href="assets/sun.svg">
-<link rel="preload" href="assets/bodonimoda.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/song.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="folio.css">
 <script defer src="network.js"></script>
 <script defer src="folio.js"></script>
-<link rel="stylesheet" href="small.css"><link rel="stylesheet" href="leaves.css"></head>
+<link rel="stylesheet" href="small.css"><link rel="stylesheet" href="editions.css"><script src="desk.js" defer></script></head>
 <body>
 <svg width="0" height="0" class="symbols" aria-hidden="true"><defs>
 <symbol id="out" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4H20V20"/></symbol>
@@ -26,57 +24,59 @@
 <div id="index" hidden>
 <a href="https://eerhunn.github.io/ai-poet/" target="_blank" rel="noopener"><i>AI Poet</i>人工智能诗人 <svg><use href="#out"/></svg></a>
 <a href="mlp.html"><i>MLP Lab</i>神经网络实验 <svg><use href="#out"/></svg></a>
-<a href="#work">在这里试一试 <svg><use href="#down"/></svg></a>
-</div><a href="#process">创作手记</a><a href="#profile">关于我</a></nav>
+<a href="#work">在这里体验两份作业 <svg><use href="#down"/></svg></a>
+</div><a href="#process">学习手记</a><a href="#profile">关于我</a></nav>
 <div class="tools"><a href="https://github.com/eerhunn" target="_blank" rel="noopener">GitHub <svg><use href="#out"/></svg></a>
 <button id="mode" aria-pressed="false" aria-label="切换夜间阅读" title="切换夜间阅读"><svg viewBox="0 0 24 24"><path d="M20.8 14.2A9.2 9.2 0 0 1 9.7 3a9.15 9.15 0 1 0 11.1 11.2Z"/><path d="m17 3 .72 2.28L20 6l-2.28.72L17 9l-.72-2.28L14 6l2.28-.72Z"/></svg></button></div>
 </header>
 <main>
-<section class="cover" id="top" aria-label="Sunny 的个人杂志">
-<div class="opening">
-<div class="lead">
-<i lang="en">A personal journal</i>
-<h1>我曾以为，想得越深，<br>世界就越清晰。</h1>
-<p>后来，许多原本笃定的事，<wbr>渐渐有了另一面。</p>
+<section class="cover" id="top" aria-label="Sunny 的人工智能课程作品">
+<div class="table">
+<div class="light" aria-hidden="true"></div>
+<div class="intro">
+<h1><span>Sunny</span><svg viewBox="0 0 390 170" class="autograph" aria-hidden="true">
+<path class="flourish" pathLength="1" d="M117 38C129 27 144 5 133 6C112 7 65 33 65 46C65 61 132 65 122 89C112 116 27 158 11 153C-2 147 79 90 154 71"/>
+<path class="script" pathLength="1" d="M151 71Q128 105 157 86L179 69Q150 117 198 69L188 92Q218 57 216 70Q201 102 245 72L235 87Q264 58 256 76C248 92 279 71 292 68Q251 100 318 68Q307 82 331 73Q349 62 344 71C327 103 274 179 263 160C252 140 340 93 384 78"/>
+<path stroke-width="4.5" d="M134 7Q116 4 77 31M117 73C153 94 38 153 14 153Q-5 151 50 117M331 94C304 137 270 173 263 160Q259 154 269 142"/>
+</svg></h1>
+<p lang="en">Learning to Think with AI</p>
 </div>
-<button class="leaf" type="button" aria-label="翻到背面，读一则随笔" aria-controls="reading-note" aria-pressed="false">
-<span class="sheet">
-<span class="obverse"><img src="assets/leaf.png" fetchpriority="high" alt="斜照的日光中，一页书正翻到另一面。"></span>
-<span class="reverse" id="reading-note" aria-hidden="true"><i>读书时</i><span>有时，我在一句话下面画了线。<br>翻过几页，读到反驳它的那一句，<br>又把笔拿了起来。</span></span>
-</span>
-<span class="legend"><i lang="en">Between Pages</i><span><span id="turn">翻到背面</span> <svg viewBox="0 0 24 24"><path d="M5 9h10a5 5 0 1 1 0 10h-3M10 4 5 9l5 5"/></svg></span></span>
-</button>
-</div>
+<figure class="quote"><blockquote>以我观物，<br>故物皆著我之色彩。</blockquote><figcaption>王国维《人间词话》</figcaption></figure>
 <div class="directory">
-<a href="#work" class="dir-heading"><span>课程作品</span><em>Coursework</em></a>
-<a class="direct" href="https://eerhunn.github.io/ai-poet/" target="_blank" rel="noopener"><b>AI Poet</b><span>人工智能诗人</span><svg><use href="#out"/></svg></a>
-<a class="direct" href="mlp.html"><b>MLP Lab</b><span>神经网络实验</span><svg><use href="#out"/></svg></a>
-<a href="#work" class="read" aria-label="往下读"><svg><use href="#down"/></svg></a>
+<div class="category">人工智能课程作品</div>
+<a class="direct art-link" href="https://eerhunn.github.io/ai-poet/" target="_blank" rel="noopener">
+<b>AI Poet <svg><use href="#out"/></svg></b><span>一份心情，三种诗意</span></a>
+<a class="direct lab-link" href="mlp.html"><b>MLP Lab <svg><use href="#out"/></svg></b><span>XOR 分类 · 300 轮</span></a>
+</div>
+<a class="plate-hit" tabindex="-1" aria-hidden="true" href="https://eerhunn.github.io/ai-poet/" target="_blank" rel="noopener"><div class="art-leaf left"></div><div class="art-leaf middle"></div><div class="art-leaf right"></div></a>
+<a class="lab-hit" tabindex="-1" aria-hidden="true" href="mlp.html">
+<div class="experiment"><canvas width="370" height="220"></canvas><i></i><i></i><i></i><i></i></div></a>
+<a class="read" href="#work"><svg><use href="#down"/></svg>往下试一试</a>
 </div>
 </section>
 <section class="works paper" id="work">
-<div class="folio"><span>课程作品</span><i>Selected work</i></div>
+<div class="folio"><span>课程作品</span><i>Coursework</i></div><p class="bridge">一份作业，让我看见机器怎样学习。<br>另一份，让我重新思考人怎样判断。</p>
 <div class="spread">
 <div class="question">
 <p class="byline">MLP Lab <span>/</span> 神经网络实验</p>
-<h2>有些问题，<br>可以求解<em>。</em></h2>
-<p>四个点，两种颜色。只用一条直线，能把它们分开吗？</p>
-<a class="open" href="mlp.html">打开实验与源码 <svg><use href="#out"/></svg></a>
+<h2>机器是怎样<br>学会判断的<em>？</em></h2>
+<p>试着用一条直线分开两种颜色。无论怎么转，总有一个点落错边。<br>换成多层感知机，结果会怎样？</p>
+<a class="open" href="mlp.html">看损失曲线与源码 <svg><use href="#out"/></svg></a>
 </div>
 <div class="test">
 <div class="graph">
 <canvas id="field" width="520" height="350" aria-label="异或分类图，两个同色点分别位于对角线上"></canvas>
-<div class="pins"></div>
+<div class="pins"></div><span id="prediction"></span>
 <button id="ruler" aria-label="移动直线。方向键平移，A 和 D 键转动" title="拖动直线或用方向键移动，A、D 键旋转"><span></span></button>
 <output id="count" aria-live="polite"></output></div>
-<div class="controls"><span id="task">拖动中心平移，拖动两侧旋转</span><button id="run">让神经网络试试</button><button id="reset" hidden>重来</button></div>
+<div class="controls"><span id="task">拖动中心平移，拖动两侧旋转</span><button id="run">让神经网络试试</button><button id="reset" hidden>重来</button></div><p id="explain" hidden><span aria-live="polite"></span> <a href="#poet">再读一句诗 ↓</a></p>
 </div></div>
 </section>
 <section class="poet" id="poet">
 <div class="spread">
 <div class="question"><p class="byline">AI Poet <span>/</span> 人工智能诗人</p>
-<h2>而一句诗，<br>谁说了算<em>？</em></h2>
-<p>同一个雨夜，AI 写下了两首诗。<br>如果只能留下一句，你会选哪句？</p>
+<h2>到了诗里，<br>谁说了算<em>？</em></h2>
+<p>个人创作会把一段记忆写成两首不同诗体的诗。你能留下喜欢的句子，改掉那些读起来很美，却不像自己的话。</p>
 <a class="open" href="https://eerhunn.github.io/ai-poet/" target="_blank" rel="noopener">进入 AI Poet <svg><use href="#out"/></svg></a></div>
 <div class="poem">
 <p class="seed">「末班车开走后，雨还在站台上等。」</p>
@@ -84,46 +84,47 @@
 <button aria-pressed="false"><i>Ⅰ</i>行人散尽唯余雨，<span>＋</span></button>
 <button aria-pressed="false"><i>Ⅱ</i>只有水珠在玻璃上爬行<span>＋</span></button>
 </div>
-<p id="preference" aria-live="polite">双诗节选 &nbsp; / &nbsp; 选一句，读我的旁注</p></div>
+<p id="preference" aria-live="polite">两首初稿里，你想留下哪一句？</p></div>
 </div>
 <div class="plates"><button id="plate" aria-label="放大查看当前画面"><img src="assets/dusk.jpg" alt="一念三境的青绿山水"><svg><use href="#out"/></svg></button>
 <div class="plate-caption">
 <i>Inside AI Poet</i>
 <div class="tabs" role="group" aria-label="翻看作品内页"><button aria-pressed="true">一念三境</button><button aria-pressed="false">三折对读</button><button aria-pressed="false">逐行修订</button></div>
-<p id="caption" aria-live="polite">说不清心情的时候，可以先选一幅接近它的景色。</p>
-<small>第 21 版 · 本地预览截页</small>
+<p id="caption" aria-live="polite">探索式创作从心境出发。同一种感受，分别写成中文诗、日文俳句和英文现代诗，放在一起读。</p>
+<small>AI Poet · 第 21 版画面</small>
 </div></div>
 </section>
 <section id="process" class="notes paper">
-<div class="folio"><span>创作手记</span><i>In the margins</i></div>
+<div class="folio"><span>学习手记</span><i>Notes from class</i></div>
 <div class="notes-grid">
 <div class="thought">
-<p>最初，我努力把每一句提示词写得更准确。</p>
-<h2>有时看到初稿，<br>我才知道<br>自己想改什么。</h2>
-</div>
+<p>从四个点到一句诗</p>
+<h2>四个点有<br>标准答案。<br><em>一句诗呢？</em></h2></div>
 <div class="margins">
-<details open><summary>我为什么总在改稿？</summary>
-<p>有时我以为自己想好了，落笔却觉得不对。换了几个字，意思也跟着变了。和 AI 一起做网页时，我又遇到了这种犹豫。</p></details>
+<details open><summary>四个点都分对了，算懂了吗？</summary>
+<p>在 XOR 实验里，四个样本都有标准答案。反向传播算出损失对各个参数的梯度，优化器据此更新权重和偏置。屏幕上变的是颜色，模型里变的是一组数。</p><p>这四个点都分对了，中间那一大片颜色又是谁规定的？我才意识到，那里画的是模型的预测。</p>
+<a href="mlp.html">回到实验看预测 <svg><use href="#out"/></svg></a></details>
+<details><summary>一句诗打动了我，就说明它懂我吗？</summary>
+<p>我想用两首诗给自己留一点余地。读第一首时，我也许会被一句漂亮的话说服。读到另一种写法，才会停下来想，最初想说的真是这个吗？</p><p>所以我留下了逐行修订。删掉一句自己喜欢的话，有时比再生成一首更重要。</p></details>
 <details><summary>喜欢的东西，要全部留下吗？</summary>
-<p>我常常同时喜欢几种方案。把喜欢的部分凑到一起，原来的味道反而淡了。现在我会先想，这一页最值得人多看一眼的是什么。</p></details>
-<details><summary>一句话足够动人，就够了吗？</summary>
-<p>有些句子很美，美到我差点忘了问自己「我真的这么想吗？」做 AI Poet 时，我希望读诗的人也能保留这点迟疑。</p></details>
-<details><summary>我和 AI 各自做了什么？</summary>
-<p>我定选题、规划交互，反复试读和取舍。Codex 协助实现网页、整理文字和测试。封面图由 AI 生成。每一轮我都回到实际页面，重新看一遍。</p></details>
+<p>做主页时，我常常同时喜欢几种方案。等到把各自最好的部分拼在一起，那些让我喜欢它们的东西反倒消失了。</p><p>后来我学着先看一张完整的画面，再决定留下什么。这个顺序也改变了我和 AI 合作的方式。</p></details>
+<details><summary>没想清楚，怎么告诉 AI？</summary>
+<p>我原以为，使用人工智能最重要的能力，是准确地告诉它我想要什么。后来我发现，很多时候，我自己也不知道。</p>
+<p>直到它给出了答案，我才开始辨认，哪些是我想要的，哪些不是。在一次次选择、否定和修改中，我逐渐看清了自己的想法。</p></details>
 </div></div>
-<blockquote>有时，AI 给出的答案，让我看清了自己原本没能提出的问题。</blockquote>
-<button id="period" aria-expanded="false" aria-controls="afterword">留给自己的问题 <span>＋</span></button><p id="afterword" hidden>如果没有那些被我否定的答案，我还会知道自己想要什么吗？</p>
 </section>
 <section class="closing paper" id="profile">
 <div class="folio"><span>关于我</span><i>About</i></div>
-<div class="signoff">
-<div><h2>Sunny</h2><p>大一在读</p><a class="open" href="https://github.com/eerhunn" target="_blank" rel="noopener">GitHub / eerhunn <svg><use href="#out"/></svg></a></div>
-<div class="letter"><p>我喜欢读中国古典诗词，也喜欢听人辩论。听完一场辩论，我常常被两种相反的观点同时说服。</p>
-<p>起初，我以为是自己还没想明白。后来才觉得，有些事即使想明白了，矛盾也依然存在。</p>
-<p>写这几行字，我希望你能读懂我，<br>又庆幸，几行字写不完我。</p></div></div>
+<div class="signoff"><div><h2>Sunny</h2><p>大一在读</p><a class="open" href="https://github.com/eerhunn" target="_blank" rel="noopener">GitHub / eerhunn <svg><use href="#out"/></svg></a></div>
+<div class="letter"><p>我们习惯于讨论，如何让人工智能更好地理解人。</p>
+<p>但我渐渐对另一个问题产生了兴趣。当它开始参与我们的阅读、表达与思考，它是否也在悄然改变我们理解世界的方式？</p>
+<p class="letter-thesis">我们塑造了人工智能，而它也正在参与塑造我们。</p>
+<details><summary>我和 AI 各自做了什么？</summary><p>我选择题目、确定产品方向、设计交互，反复试读和取舍。AI 协助实现网页、打磨文字、生成封面和测试。关于 AI 能否帮助人更好地理解自己，我还没有结论。</p></details></div></div>
+<div class="endnote">
+<blockquote>也许，人工智能最有意思的地方，<br>在于它给出的答案，有时能够让我们看清<br><em>自己原本没能提出的问题。</em></blockquote>
+<button id="period" aria-expanded="false" aria-controls="afterword">留给自己的问题 <span>＋</span></button><p id="afterword" hidden>当人工智能开始参与我们的思考，我们看见的世界，究竟带着谁的色彩？</p></div>
 <footer><span>© Sunny 2026</span><a href="#work">课程作品</a><a href="#top">回到封面 ↑</a></footer>
 </section>
 </main>
 <dialog id="zoom" aria-label="作品大图"><button aria-label="关闭大图">×</button><img alt=""></dialog>
 </body></html>
-
